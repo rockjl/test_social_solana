@@ -1,0 +1,31 @@
+[package]
+name = "native_token_sale"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+solana-program = "=3.0.0" # 严格匹配你Solana 3.0.10对应的版本
+solana-system-interface = { version = "3.0.0", features = ["bincode"] }
+spl-token = { version = "=9.0.0", features = ["no-entrypoint"] }
+spl-associated-token-account = { version = "=8.0.0", features = ["no-entrypoint"] }
+borsh = "1.6.0"
+borsh-derive = "1.6.0"
+arrayref = "0.3.9"
+thiserror = "2.0.17"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
